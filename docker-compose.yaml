@@ -1,0 +1,30 @@
+services:
+  # --- PostgreSQL with pgvector ---
+  pgdb:    
+    image: pgvector/pgvector:pg18
+    container_name: truckverse_db
+    restart: always
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=1234 # Change this!
+      - POSTGRES_DB=truckverse_app
+    ports:
+      - "5432:5432"
+    volumes:      
+      - ./pgdata:/var/lib/postgresql
+
+  # --- pgAdmin GUI ---
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: truckverse_pgadmin
+    restart: always
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@gmail.com # Login email
+      - PGADMIN_DEFAULT_PASSWORD=1234 # Login password
+    ports:
+      - "5050:80" # Access pgAdmin at http://localhost:5050
+    volumes:
+      # Persists pgAdmin settings and saved server connections
+      - ./pgadmin-data:/var/lib/pgadmin
+    depends_on:
+      - pgdb

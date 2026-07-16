@@ -1,0 +1,9 @@
+fastapi[standard]
+sqlalchemy
+pydantic
+PyJWT
+bcrypt
+psycopg
+alembic
+fastapi-mail
+passlib[bcrypt]
